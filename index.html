@@ -343,7 +343,7 @@ body{padding-bottom:64px}
         <span class="tagchip">Aperçu en direct</span>
         <span class="live"><i></i> ambiance sélectionnée</span>
         <div class="hero__photo">
-          <img id="heroImg" src="img/mood-sympathie.jpg" alt="Bouquet blanc — composition signature de l'atelier" loading="eager" width="640" height="800">
+          <img id="heroImg" src="img/bouquet-fleurs-blanches-fleuriste.jpg" alt="Bouquet de fleurs blanches élégant — exemple de création florale d'un fleuriste à Montréal" loading="eager" width="640" height="800">
         </div>
       </div>
     </div>
@@ -394,7 +394,7 @@ body{padding-bottom:64px}
       <div class="config-preview">
         <div class="pv-top">
           <div class="pv-photo">
-            <img id="pvImg" src="img/mood-romance.jpg" alt="Aperçu du bouquet selon l'ambiance choisie">
+            <img id="pvImg" src="img/bouquet-romantique-roses-fleuriste.jpg" alt="Bouquet de roses roses romantique — création florale sur mesure">
           </div>
           <div class="pv-meta">
             <span class="eyebrow" id="pvEyebrow">Émotion</span>
@@ -603,27 +603,27 @@ body{padding-bottom:64px}
   /* ---------- données configurateur ---------- */
   var MOODS=[
     {key:'romance',name:'Romance',tag:'Déclaration & amour',
-     img:'img/mood-romance.jpg',f:['#ff8fc7','#ff5fa2','#ffd0e6'],
+     img:'img/bouquet-romantique-roses-fleuriste.jpg',alt:'Bouquet de roses roses romantique — création florale sur mesure',f:['#ff8fc7','#ff5fa2','#ffd0e6'],
      title:'Velours & Pivoines',price:'95 $',
      desc:'Pivoines, roses garden et eucalyptus pour un aveu tout en douceur.',
      comp:['Pivoines','Roses garden','Renoncules','Eucalyptus']},
     {key:'sympathie',name:'Sympathie',tag:'Condoléances & réconfort',
-     img:'img/mood-sympathie.jpg',f:['#f4fff4','#d8f0dd','#bfe6c8'],
+     img:'img/bouquet-fleurs-blanches-fleuriste.jpg',alt:'Bouquet de fleurs blanches pour condoléances et sympathie',f:['#f4fff4','#d8f0dd','#bfe6c8'],
      title:'Blanc Lumière',price:'120 $',
      desc:'Blancs purs et verts apaisants pour dire ce que les mots peinent à formuler.',
      comp:['Lys','Roses blanches','Lisianthus','Feuillage argenté']},
     {key:'celebration',name:'Célébration',tag:'Anniversaire & joie',
-     img:'img/mood-celebration.jpg',f:['#b6ff5a','#ffb14a','#ff6f61'],
+     img:'img/bouquet-anniversaire-fleurs-colorees.jpg',alt:'Bouquet de fleurs colorées pour un anniversaire',f:['#b6ff5a','#ffb14a','#ff6f61'],
      title:'Néon Tropical',price:'85 $',
      desc:'Palette vive et solaire pour faire éclater la bonne nouvelle.',
      comp:['Gerberas','Strelitzias','Craspedia','Monstera']},
     {key:'mariage',name:'Mariage',tag:'Cérémonie & élégance',
-     img:'img/mood-mariage.jpg',f:['#ffe9f1','#ffd5c2','#f7f3e8'],
+     img:'img/bouquet-mariage-pivoines-pastel.jpg',alt:'Bouquet de mariage en pivoines aux tons pastel',f:['#ffe9f1','#ffd5c2','#f7f3e8'],
      title:'Nuage Poudré',price:'240 $',
      desc:'Tons poudrés et texture aérienne pour les grands jours.',
      comp:['Roses David Austin','Hortensias','Gypsophile','Ruscus']},
     {key:'corporatif',name:'Corporatif',tag:'Bureau & événement',
-     img:'img/mood-corporatif.jpg',f:['#cfe8d2','#9fd6c0','#e7f4ec'],
+     img:'img/arrangement-floral-bureau-entreprise.jpg',alt:'Arrangement floral minimaliste pour bureau d\'entreprise',f:['#cfe8d2','#9fd6c0','#e7f4ec'],
      title:'Ligne Minimale',price:'150 $',
      desc:'Composition graphique et durable, pensée pour les espaces de travail.',
      comp:['Anthuriums','Protéas','Graminées','Eucalyptus parvifolia']}
@@ -660,7 +660,8 @@ body{padding-bottom:64px}
   function select(idx,skipHero){
     var m=MOODS[idx];
     swapImg(pvImg,m.img);
-    if(!skipHero) swapImg(heroImg,m.img);
+    if(pvImg&&m.alt) pvImg.alt=m.alt;
+    if(!skipHero){ swapImg(heroImg,m.img); if(heroImg&&m.alt) heroImg.alt=m.alt; }
     pvEyebrow.textContent=m.tag;
     pvTitle.textContent=m.title;
     pvDesc.textContent=m.desc;
@@ -670,23 +671,23 @@ body{padding-bottom:64px}
     var btns=moodList.querySelectorAll('.mood');
     btns.forEach(function(el,i){el.classList.toggle('active',i===idx);el.setAttribute('aria-selected',i===idx?'true':'false');});
   }
-  select(0,true); // init : garde hero.jpg jusqu'à la 1re interaction
+  select(0,true); // init : garde la photo hero (bouquet blanc) jusqu'à la 1re interaction
 
   /* ---------- créations (cartes générées) ---------- */
   var CREATIONS=[
-    {tag:'Best-seller',name:'Aurore',desc:'Roses corail et pêche, le réveil en douceur.',price:'69 $',img:'img/crea-aurore.jpg'},
-    {tag:'Signature',name:'Jardin Vif',desc:'Mélange coloré et texturé — audacieux et lumineux.',price:'78 $',img:'img/crea-foret.jpg'},
-    {tag:'Nouveauté',name:'Améthyste',desc:'Lisianthus et tons mauves, élégance minérale.',price:'92 $',img:'img/crea-amethyste.jpg'},
-    {tag:'Mariage',name:'Première Neige',desc:'Roses blanches et feuillage, texture nuage.',price:'135 $',img:'img/crea-neige.jpg'},
-    {tag:'Express 90 min',name:'Soleil de 16 h',desc:'Tournesols éclatants, l’urgence joyeuse.',price:'59 $',img:'img/crea-soleil.jpg'},
-    {tag:'Durable',name:'Sécheresse',desc:'Composition séchée, des mois sans une goutte d’eau.',price:'48 $',img:'img/crea-seche.jpg'}
+    {tag:'Best-seller',name:'Aurore',desc:'Roses corail et pêche, le réveil en douceur.',price:'69 $',img:'img/bouquet-roses-corail-peche.jpg',alt:'Bouquet de roses corail et pêche'},
+    {tag:'Signature',name:'Jardin Vif',desc:'Mélange coloré et texturé — audacieux et lumineux.',price:'78 $',img:'img/bouquet-fleurs-colorees-vif.jpg',alt:'Bouquet de fleurs colorées et vives'},
+    {tag:'Nouveauté',name:'Améthyste',desc:'Lisianthus et tons mauves, élégance minérale.',price:'92 $',img:'img/bouquet-fleurs-mauves-lisianthus.jpg',alt:'Bouquet de fleurs mauves en lisianthus'},
+    {tag:'Mariage',name:'Première Neige',desc:'Roses blanches et feuillage, texture nuage.',price:'135 $',img:'img/bouquet-roses-blanches-elegant.jpg',alt:'Bouquet de roses blanches élégant'},
+    {tag:'Express 90 min',name:'Soleil de 16 h',desc:'Tournesols éclatants, l’urgence joyeuse.',price:'59 $',img:'img/bouquet-tournesols-jaune-fleuriste.jpg',alt:'Bouquet de tournesols jaunes'},
+    {tag:'Durable',name:'Sécheresse',desc:'Composition séchée, des mois sans une goutte d’eau.',price:'48 $',img:'img/bouquet-fleurs-sechees-pampa.jpg',alt:'Bouquet de fleurs séchées avec pampa'}
   ];
   var cardsWrap=d.querySelector('.cards');
   if(cardsWrap){
     cardsWrap.innerHTML=CREATIONS.map(function(c){
       return '<article class="card">'+
         '<span class="card__tag">'+c.tag+'</span>'+
-        '<div class="card__art"><img src="'+c.img+'" alt="'+c.name+'" loading="lazy"></div>'+
+        '<div class="card__art"><img src="'+c.img+'" alt="'+c.alt+'" loading="lazy"></div>'+
         '<div class="card__body"><h3>'+c.name+'</h3><p>'+c.desc+'</p>'+
         '<span class="card__price">'+c.price+'</span></div></article>';
     }).join('');
