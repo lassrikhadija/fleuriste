@@ -8,7 +8,9 @@
 <meta name="description" content="Démo fictive d'un site de fleuriste nouvelle génération à Montréal — bouquets sur mesure, configurateur d'ambiance et livraison géolocalisée. Réalisée par NEXTIWEB Studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap"></noscript>
 <style>
 :root{
   --bg:#ffffff;
@@ -250,6 +252,10 @@ section{position:relative;padding:clamp(70px,9vw,120px) 0}
 .foot-grid a:hover{opacity:1;color:var(--lime)}
 .foot-grid p{color:var(--muted);font-size:.9rem}
 .foot-brand .brand{font-size:1.3rem;margin-bottom:14px}
+.foot-credit{border-top:1px solid var(--line);padding:20px 0;font-size:.95rem;color:var(--muted)}
+.foot-credit strong{color:var(--ink);font-weight:600}
+.foot-credit a{color:var(--red);font-weight:600;text-decoration:none}
+.foot-credit a:hover{text-decoration:underline}
 .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;
   gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}
 
@@ -566,6 +572,10 @@ body{padding-bottom:64px}
         <a href="#contact">Devenir partenaire</a>
       </div>
     </div>
+    <div class="foot-credit">
+      Site de démonstration réalisé par <strong>NEXTIWEB</strong>. Vous êtes fleuriste à Montréal&nbsp;?
+      <a href="https://nextiweb.ca/blog/fleuriste/">Créez votre site web de fleuriste avec NEXTIWEB&nbsp;→</a>
+    </div>
     <div class="foot-bottom">
       <span>© 2026 ÉCLOSION (marque fictive) — Démo réalisée par NEXTIWEB Studio.</span>
       <span>*Contenu et chiffres entièrement fictifs.</span>
@@ -583,7 +593,7 @@ body{padding-bottom:64px}
 </div>
 
 <!-- ruban demo -->
-<div class="demo-ribbon"><span class="rdot"></span><b>Démo</b> · Créé par <a href="https://nextiweb.ca">nextiweb.ca</a></div>
+<div class="demo-ribbon"><span class="rdot"></span><b>Démo</b> · Créé par <a href="https://nextiweb.ca/blog/fleuriste/">nextiweb.ca</a></div>
 
 <script>
 (function(){
