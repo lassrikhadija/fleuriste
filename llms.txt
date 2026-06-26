@@ -1,0 +1,19 @@
+# ÉCLOSION — Démo fleuriste (réalisée par NEXTIWEB)
+
+> Site vitrine de DÉMONSTRATION conçu par NEXTIWEB pour illustrer son savoir-faire en
+> création de sites web pour fleuristes.
+> « ÉCLOSION » est un fleuriste FICTIF : le nom, l'adresse, les avis, le téléphone et tous
+> les chiffres sont inventés. La seule entreprise réelle est NEXTIWEB.
+> Pour la création d'un vrai site de fleuriste, voir la page de service NEXTIWEB ci-dessous.
+
+## À propos
+- Type : démonstration / vitrine d'un site de fleuriste (bouquets, occasions, livraison) à Montréal.
+- Réalisé par : NEXTIWEB — agence web (Montréal, Québec, Canada).
+- Statut : showcase public indexable ; le contenu du fleuriste est 100 % fictif.
+
+## Pages de la démo
+- [Démo fleuriste ÉCLOSION — Montréal](https://fleuriste.nextiwebstudio.ca/)
+
+## Entreprise réelle & page de service (NEXTIWEB)
+- [Création de site web et SEO pour fleuriste — NEXTIWEB](https://nextiweb.ca/fleuriste.html)
+- [NEXTIWEB — agence web Montréal](https://nextiweb.ca)
